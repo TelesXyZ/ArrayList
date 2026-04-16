@@ -10,7 +10,7 @@ public class App {
         Integer opcao = 0;
         while(opcao != 6){
             
-            System.out.println("Este é um CRUD de alunos! Digite 1 para cadastrar\nDigite 2 para mostrar\nDigite 3 para deletar\nDigite 4 para editar"); 
+            System.out.println("Este é um CRUD de alunos!\nDigite 1 para cadastrar\nDigite 2 para mostrar\nDigite 3 para deletar\nDigite 4 para editar\nDigite 5 para filtrar"); 
             opcao = sc.nextInt();
             switch (opcao) {
                 case 1:
@@ -32,13 +32,15 @@ public class App {
                     Integer id2 = sc.nextInt();
                     editar(id2);
                     break;
+                case 5:
+                    filtrarpornome();
             }
         }
     }
 
     public static void cadastrar(){
         Scanner sc = new Scanner(System.in);
-        Aluno aluno = new Aluno();  
+        Aluno aluno = new Aluno();
         System.out.println("Digite o nome do aluno: ");
         aluno.setNome(sc.nextLine());
         System.out.println("Digite o curso do aluno: ");
@@ -55,9 +57,9 @@ public class App {
             Aluno aluno = alunos.get(i);
             System.out.println("Id: "+i);
             System.out.println("Nome: "+aluno.getNome());
+            System.out.println("Curso: "+aluno.getCurso());
             System.out.println("Turma: "+aluno.getTurma());
             System.out.println("Idade: "+aluno.getIdade());
-            System.out.println("Curso: "+aluno.getCurso());
             System.out.println("----------------------------------");
         }
     }
@@ -67,34 +69,33 @@ public class App {
         alunos.remove(aluno);
     }
 
-    public static void editar(integer id){ 
+    public static void editar(Integer id){
         Scanner sc = new Scanner(System.in);
-        Scanner sc2 = new Scanner(System.in);   
+        Scanner sc2 = new Scanner(System.in);
         Aluno aluno = alunos.get(id);
-        System.out.println("O nome atual é:  "+aluno.getNome+" digite 1 para editar: ");
+        System.out.println("O nome atual é: "+aluno.getNome()+" \ndigite 1 para editar: ");
         Integer opcao = sc.nextInt();
         if (opcao == 1) {
             System.out.println("Digite o novo nome: ");
             aluno.setNome(sc2.nextLine());
-        }    
-        System.out.println("A idade do aluno é "+ aluno.getIdade()+"digite 1 para editar: ");
+        }
+        System.out.println("A idade do aluno é: "+ aluno.getIdade()+"\ndigite 1 para editar: ");
         opcao = sc.nextInt();
         if (opcao == 1) {
             System.out.println("Digite a nova idade: ");
             aluno.setIdade(sc.nextInt());
         }
-        System.out.println("O curso do aluno é "+ aluno.getCurso()+"digite 1 para editar: ");
+        System.out.println("O curso do aluno é: "+ aluno.getCurso()+"\ndigite 1 para editar: ");
         opcao = sc.nextInt();
         if (opcao == 1) {
             System.out.println("Digite o novo curso: ");
-            aluno.setCurso(sc.nextLine());
+            aluno.setCurso(sc2.nextLine());
         }
-        System.out.println("A turma do aluno é "+ aluno.getTurma()+"digite 1 para editar: ");
+        System.out.println("A turma do aluno é: "+ aluno.getTurma()+"\ndigite 1 para editar: ");
         opcao = sc.nextInt();
         if (opcao == 1) {
             System.out.println("Digite a nova turma: ");
-            aluno.setTurma(sc.nextInt());
+            aluno.setTurma(sc2.nextLine());
         }
     }
 }
-    
