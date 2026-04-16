@@ -33,7 +33,8 @@ public class App {
                     editar(id2);
                     break;
                 case 5:
-                    filtrarpornome();
+                    filtrarPorNome();
+                    break;
             }
         }
     }
